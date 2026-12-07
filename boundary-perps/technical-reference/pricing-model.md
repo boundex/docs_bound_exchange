@@ -34,18 +34,38 @@ This is equivalent to pricing the position as a standalone perpetual that uses t
 
 ## Quoted Payout
 
-The contract adjusts the stake for expected costs and pool margin before scaling by the chosen outcome's probability:
+The Upfront Fee is taken from the stake at open. The rest is scaled by the chosen outcome's probability to give the implied value at target:
 
 ```text
-quoted payout =
-  (stake - funding_reserve - execution_reserve - spread) / p
+stake after fee = stake - upfront_fee
+implied value at target = stake after fee / p
+payout at target = implied value at target - spread
 ```
 
-The three deductions are collected in full regardless of which boundary resolves the position.
+The Upfront Fee is the 1% protocol fee plus the Hyperliquid taker fee on the hedge, charged twice (open and close). It is kept whatever the outcome.
 
-### Funding Reserve
+The Spread is only collected when the position is in profit. A position that resolves at the non-chosen boundary pays no Spread.
 
-The funding reserve estimates perpetual funding over the position's expected life. The expected duration uses:
+### Spread
+
+The Spread is fixed at open and includes:
+
+* **Skew:** a charge if the position adds to the book's imbalance, or a discount if it reduces it.
+* **Estimated funding:** the expected funding cost of the hedge over the position's life.
+* **Estimated slippage:** for opening and closing the hedge.
+* **LP fee:** a fee paid to the liquidity pool.
+
+Skew is priced on the normalized book imbalance before and after the position:
+
+```text
+skew = lambda * (I_post^2 - I_pre^2)
+I = underlying net hedge notional / capacity
+capacity = c * max_book_leverage * NAV
+```
+
+The discount from a position that reduces imbalance can make its quote better than the standalone fair payout.
+
+Estimated funding uses the position's expected life:
 
 ```text
 E[tau] approximately equals d_up * d_down / sigma^2
@@ -58,47 +78,30 @@ Where:
 * `sigma` is the configured daily volatility for the asset.
 * `tau` is measured in days.
 
-The realized funding cost can differ from the estimate. The buffer absorbs that variance.
+## Early Close
 
-### Execution Reserve
-
-The execution reserve estimates the trading fees and slippage required to establish and rebalance the protocol's Hyperliquid hedge. It also accounts for the brief latency between accepting a position and completing the related hedge adjustment.
-
-### Spread
-
-The pool's margin consists of a base spread and a signed imbalance adjustment:
+An early close starts from the position's implied value now:
 
 ```text
-spread = base_spread + lambda * (I_post^2 - I_pre^2)
+implied value now = current chosen-outcome probability * implied value at target
+profit now = implied value now * 0.99 - stake after fee
 ```
 
-`I_pre` and `I_post` are the normalized book imbalance before and after the position:
+If the position is in profit, a share of the Spread is charged in proportion to how far it is toward target:
 
 ```text
-I = underlying net hedge notional / capacity
-capacity = c * max_book_leverage * NAV
+spread share = spread * profit now / (implied value at target - stake after fee)
 ```
 
-The base spread is calculated from the position's expected hedge notional:
+At a loss or break-even, the spread share is zero.
+
+The early-close fee is 1% of `implied value now - spread share`. The user receives:
 
 ```text
-base_spread = base_spread_rate * hedge notional
-hedge notional approximately equals stake * S / D
+received = implied value now - spread share - early-close fee
 ```
 
-`D` is the distance from the mark to the non-chosen boundary. This stake-based form makes the spread computable before the payout it helps determine.
-
-A position that increases the absolute imbalance pays a positive risk charge. A position that reduces imbalance receives a discount. The discount can exceed the base spread and protocol fee, so an exposure-reducing quote may be above the standalone fair payout. The model does not impose a floor of zero on the signed imbalance adjustment.
-
-## Buyback Pricing
-
-An early-close buyback begins with the position's current marked value:
-
-```text
-current value = current chosen-outcome probability * fixed payout
-```
-
-The same imbalance-priced spread function is applied to the buyback's change in book state. Across an open followed by a buyback, the signed imbalance charges offset, while the base spread is paid in both directions.
+No other charge is applied at close. Opening and closing straight away costs about the Upfront Fee plus the 1% early-close fee.
 
 ## Quote Acceptance
 
