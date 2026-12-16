@@ -28,6 +28,11 @@
   * [Roles](boundary-perps/appendix/roles.md)
 * [FAQ](boundary-perps/faq.md)
 
+## BEX
+
+* [BEX](bex/README.md)
+  * [Mining](bex/mining.md)
+
 ## Bound Auth
 
 * [What is Bound Auth](bound-auth/what-is-bound-auth.md)

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" font-family="Saira, 'Public Sans', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<style>.t{font-size:18px;font-weight:700;fill:#eceefc}.ax{font-size:12px;fill:rgba(236,238,252,0.55)}.lb{font-size:13px;fill:rgba(236,238,252,0.78)}.v{font-size:14px;font-weight:700;fill:#ffffff}</style>
+<rect width="1000" height="500" rx="20" fill="#090b12"/>
+<text x="90" y="48" class="t">BEX mined per $1 of profit</text>
+<rect x="90.0" y="90" width="27.2" height="330" fill="#3a5df6" fill-opacity="0.07"/>
+<text x="103.6" y="80" text-anchor="middle" class="lb">1</text>
+<text x="130.8" y="80" text-anchor="middle" class="lb">2</text>
+<rect x="144.4" y="90" width="217.5" height="330" fill="#3a5df6" fill-opacity="0.07"/>
+<text x="253.1" y="80" text-anchor="middle" class="lb">Stage 3</text>
+<text x="660.9" y="80" text-anchor="middle" class="lb">Stage 4</text>
+<line x1="90" x2="960" y1="420.0" y2="420.0" stroke="rgba(236,238,252,0.25)"/>
+<text x="78" y="424.0" text-anchor="end" class="ax">0</text>
+<line x1="90" x2="960" y1="372.9" y2="372.9" stroke="rgba(236,238,252,0.07)"/>
+<text x="78" y="376.9" text-anchor="end" class="ax">2</text>
+<line x1="90" x2="960" y1="325.7" y2="325.7" stroke="rgba(236,238,252,0.07)"/>
+<text x="78" y="329.7" text-anchor="end" class="ax">4</text>
+<line x1="90" x2="960" y1="278.6" y2="278.6" stroke="rgba(236,238,252,0.07)"/>
+<text x="78" y="282.6" text-anchor="end" class="ax">6</text>
+<line x1="90" x2="960" y1="231.4" y2="231.4" stroke="rgba(236,238,252,0.07)"/>
+<text x="78" y="235.4" text-anchor="end" class="ax">8</text>
+<line x1="90" x2="960" y1="184.3" y2="184.3" stroke="rgba(236,238,252,0.07)"/>
+<text x="78" y="188.3" text-anchor="end" class="ax">10</text>
+<line x1="90" x2="960" y1="137.1" y2="137.1" stroke="rgba(236,238,252,0.07)"/>
+<text x="78" y="141.1" text-anchor="end" class="ax">12</text>
+<line x1="90" x2="960" y1="90.0" y2="90.0" stroke="rgba(236,238,252,0.07)"/>
+<text x="78" y="94.0" text-anchor="end" class="ax">14</text>
+<text x="90.0" y="442" text-anchor="middle" class="ax">0M</text>
+<text x="198.8" y="442" text-anchor="middle" class="ax">50M</text>
+<text x="307.5" y="442" text-anchor="middle" class="ax">100M</text>
+<text x="416.2" y="442" text-anchor="middle" class="ax">150M</text>
+<text x="525.0" y="442" text-anchor="middle" class="ax">200M</text>
+<text x="633.8" y="442" text-anchor="middle" class="ax">250M</text>
+<text x="742.5" y="442" text-anchor="middle" class="ax">300M</text>
+<text x="851.2" y="442" text-anchor="middle" class="ax">350M</text>
+<text x="960.0" y="442" text-anchor="middle" class="ax">400M</text>
+<text x="525.0" y="470" text-anchor="middle" class="lb">Total BEX mined</text>
+<path d="M90.0,137.1 L117.2,137.1 L117.2,207.9 L144.4,207.9 L144.4,278.6 L198.8,278.6 L198.8,293.9 L253.1,293.9 L253.1,307.6 L307.5,307.6 L307.5,319.8 L361.9,319.8 L361.9,325.7 L960.0,325.7" fill="none" stroke="#7d95ff" stroke-width="3" stroke-linejoin="round"/>
+<text x="103.6" y="127.1" text-anchor="middle" class="v">12</text>
+<text x="130.8" y="197.9" text-anchor="middle" class="v">9</text>
+<text x="171.6" y="268.6" text-anchor="middle" class="v">6</text>
+<text x="660.9" y="315.7" text-anchor="middle" class="v">4</text>
+</svg>
