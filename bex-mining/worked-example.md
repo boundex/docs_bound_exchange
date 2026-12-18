@@ -10,4 +10,4 @@ You open a $100 position during Stage 1. It wins and pays $180.
 
 If traders opened $4M that day, the cap halves your volume BEX to 60, for a total of 1,020.
 
-If you close the same trade early with $50 profit, you mine 600 BEX (50 × 12) and no volume BEX.
+If you close the same trade early with $50 profit, you mine 600 BEX (50 × 12) plus 120 volume BEX, for a total of 720.
