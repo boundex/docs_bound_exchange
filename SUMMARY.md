@@ -28,10 +28,12 @@
   * [Roles](boundary-perps/appendix/roles.md)
 * [FAQ](boundary-perps/faq.md)
 
-## BEX
+## BEX Mining
 
-* [BEX](bex/README.md)
-  * [Mining](bex/mining.md)
+* [Overview](bex-mining/README.md)
+* [Mining Schedule](bex-mining/mining-schedule.md)
+* [How to Mine](bex-mining/how-to-mine.md)
+* [Worked Example](bex-mining/worked-example.md)
 
 ## Bound Auth
 
