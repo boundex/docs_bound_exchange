@@ -2,10 +2,10 @@
 
 1. Trade Boundaries.
 2. **Profit:** when a trade closes in profit, you mine BEX on that profit. Profit is what you're paid minus your stake, fees included.
-3. **Volume:** when a trade settles as a win or a loss, its size counts toward that day's volume. Volume BEX is credited daily at 00:00 UTC.
+3. **Volume:** when a trade ends (win, loss or early close), its size counts toward that day's volume. Volume BEX is credited daily at 00:00 UTC.
 4. Claim your BEX on the Mining page.
 
-Early close: profit mines, volume doesn't.
+Early closes count for both profit and volume.
 
 ## Daily volume cap
 
